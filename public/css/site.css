@@ -1,0 +1,102 @@
+/* ============================================================
+   CODIB — Responsive fixes shared by all pages
+   Loaded after the page stylesheet.
+   ============================================================ */
+
+/* ---------- Header: fit the 7-item nav on medium desktops ---------- */
+@media (max-width: 1320px) {
+    .header-inner { gap: 14px; }
+    .nav { gap: 0; }
+    .nav-link { padding: 9px 10px; font-size: .84rem; }
+    body.lang-fa .nav-link { font-size: .86rem; }
+    .header-actions { gap: 10px; }
+}
+
+/* ---------- Header: switch to the mobile menu earlier ---------- */
+@media (max-width: 1120px) {
+    .nav { display: none; }
+    .menu-toggle { display: inline-flex; }
+    .header-actions .lang-switch { display: none; }
+}
+
+/* ---------- Small phones: keep header clean (CTA is in the mobile menu) ---------- */
+@media (max-width: 520px) {
+    .header-inner { gap: 10px; }
+    .brand-word { font-size: .92rem; letter-spacing: .2em; }
+    .brand-mark { width: 26px; height: 26px; }
+    .header-actions .header-cta { display: none; }
+    .mobile-nav a { font-size: 1.18rem; padding: 14px 0; }
+    .mobile-menu-foot { padding-bottom: 32px; }
+}
+
+/* ---------- Dropdown: never leave the viewport ---------- */
+.has-dropdown .dropdown { max-width: min(320px, 90vw); }
+.dropdown-card { max-height: min(70vh, 520px); overflow-y: auto; }
+html[dir="rtl"] .has-dropdown .dropdown { inset-inline-start: auto; inset-inline-end: 0; }
+
+/* ---------- Long words / code should not create horizontal scroll ---------- */
+img, svg { max-width: 100%; }
+.project-title, .work-title, .crosslink-title, .sol-title, .cs-section-title, .cs-hero-title {
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Touch scrolling for wide tables (admin uses its own styles) ---------- */
+.admin-main table { min-width: 560px; }
+
+/* ---------- Start-project sidebar: keep the decorative glow inside ---------- */
+@media (max-width: 1024px) {
+    .start-sidebar { position: relative; top: auto; }
+}
+
+/* ---------- Prevent iOS zoom on form fields ---------- */
+@media (max-width: 720px) {
+    .field-input, .field-select, .field-textarea, select, textarea, input[type="text"], input[type="email"], input[type="tel"] {
+        font-size: 16px;
+    }
+}
+
+/* Uploaded cover images for work/projects */
+.work-cover img,
+.featured-cover img,
+.project-cover img,
+.cs-hero-cover img,
+.cs-next-cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s var(--ease)}
+.work-card:hover .work-cover img{transform:scale(1.07)}
+.featured-card:hover .featured-cover img{transform:scale(1.03)}
+.project-card:hover .project-cover img{transform:scale(1.06)}
+
+/* Insight article page */
+.insight-cover{display:block}
+.insight-content{display:flex;flex-direction:column;gap:18px}
+.insight-content p{margin:0;font-size:1.02rem;line-height:1.85;color:var(--gray-700);max-width:70ch}
+body.lang-fa .insight-content p{line-height:2.05}
+.insight-content h2{font-size:1.28rem;font-weight:700;letter-spacing:-.01em;margin:12px 0 0;color:var(--navy);line-height:1.45}
+body.lang-fa .insight-content h2{letter-spacing:0;line-height:1.7}
+.insight-content ul{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:8px;color:var(--gray-700);font-size:1rem;line-height:1.85;max-width:70ch}
+.insight-content li::marker{color:var(--gold)}
+.insight-title a{color:inherit;text-decoration:none}
+.insight-title a:hover{color:var(--gold-700)}
+
+/* ---------- Header dropdown (shared fallback for pages whose CSS lacks it) ---------- */
+.nav-link .chev{width:10px;height:10px;opacity:.6;transition:transform .3s}
+.has-dropdown{position:relative}
+.has-dropdown:hover .chev,
+.has-dropdown:focus-within .chev{transform:rotate(180deg)}
+.dropdown{
+  position:absolute;inset-block-start:100%;inset-inline-start:0;
+  padding-top:14px;min-width:290px;
+  opacity:0;visibility:hidden;transform:translateY(8px);
+  transition:opacity .3s var(--ease, cubic-bezier(.22,.61,.36,1)),transform .3s var(--ease, cubic-bezier(.22,.61,.36,1)),visibility .3s;
+}
+.has-dropdown:hover .dropdown,
+.has-dropdown:focus-within .dropdown{opacity:1;visibility:visible;transform:none}
+.dropdown-card{
+  background:var(--navy-900);border:1px solid rgba(255,255,255,.1);
+  border-radius:16px;padding:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);
+}
+.dropdown-card a{
+  display:block;padding:11px 14px;border-radius:10px;
+  font-size:.88rem;color:rgba(255,255,255,.78);
+  transition:background .25s,color .25s,padding-inline-start .25s;
+}
+.dropdown-card a:hover{background:rgba(255,255,255,.06);color:#fff;padding-inline-start:20px}

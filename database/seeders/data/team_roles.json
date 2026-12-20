@@ -1,0 +1,50 @@
+[
+  {
+    "num": "01",
+    "title": {
+      "en": "Product & Strategy",
+      "fa": "محصول و استراتژی"
+    },
+    "desc": {
+      "en": "Shapes the problem, the scope, and the success criteria before any work begins.",
+      "fa": "پیش از هر کاری، مسئله، دامنه و معیارهای موفقیت را شکل می‌دهد."
+    },
+    "sort": 1
+  },
+  {
+    "num": "02",
+    "title": {
+      "en": "Design",
+      "fa": "طراحی"
+    },
+    "desc": {
+      "en": "Turns requirements into interfaces and experiences — including bilingual and RTL systems.",
+      "fa": "نیازمندی‌ها را به رابط‌ها و تجربه‌ها تبدیل می‌کند — از جمله سیستم‌های دوزبانه و RTL."
+    },
+    "sort": 2
+  },
+  {
+    "num": "03",
+    "title": {
+      "en": "Engineering",
+      "fa": "مهندسی"
+    },
+    "desc": {
+      "en": "Builds the frontend and backend systems, plus the APIs, integrations, and automation that connect them.",
+      "fa": "سیستم‌های فرانت‌اند و بک‌اند را می‌سازد، همراه با APIها، یکپارچه‌سازی‌ها و اتوماسیونی که آن‌ها را متصل می‌کند."
+    },
+    "sort": 3
+  },
+  {
+    "num": "04",
+    "title": {
+      "en": "Quality & Operations",
+      "fa": "کیفیت و عملیات"
+    },
+    "desc": {
+      "en": "Owns the testing, deployment, monitoring, and ongoing maintenance of what we ship.",
+      "fa": "مسئول تست، استقرار، پایش و نگهداری مستمر آنچه تحویل می‌دهیم است."
+    },
+    "sort": 4
+  }
+]

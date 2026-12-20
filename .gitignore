@@ -1,0 +1,55 @@
+# Environment files (keep only the examples)
+/.env
+/.env.*
+!/.env.example
+!/.env.production.example
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# Build output
+/public/build/
+/public/hot/
+/public/storage
+/public/storage/
+
+# SQLite database and its backups
+/database/*.sqlite
+/database/*.sqlite-*
+/database/*.sqlite.*
+
+# Logs and temporary files
+/storage/logs/*.log
+*.log
+*.tmp
+
+# Cache, sessions, uploaded files (storage has its own .gitignore files)
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/framework/testing/*
+/storage/app/private/project-attachments/*
+/storage/app/public/projects/*
+!/storage/framework/cache/.gitignore
+!/storage/framework/sessions/.gitignore
+!/storage/framework/views/.gitignore
+!/storage/framework/testing/.gitignore
+
+# PHPUnit
+/.phpunit.cache/
+
+# Dev tools and old static site
+/reference_html/
+/tools/
+/.cloud-attachments/
+/.freebuff/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*~

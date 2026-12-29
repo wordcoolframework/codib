@@ -5,7 +5,14 @@
     $solutions = \App\Models\Solution::active()->get();
     $startLabel = setting('cta_start_project', 'Start a Project');
     $isHome = request()->routeIs('home');
-    $link = fn ($hash) => $isHome ? $hash : url('/') . $hash;
+    $hasLocalContact = request()->routeIs('home', 'services', 'solutions', 'work', 'about');
+    $link = function ($hash) use ($isHome, $hasLocalContact) {
+        if ($hash === '#contact' && $hasLocalContact) {
+            return '#contact';
+        }
+
+        return $isHome ? $hash : url('/') . $hash;
+    };
     $pageLinks = [
         '#services' => route('services'),
         '#solutions' => route('solutions'),
@@ -18,10 +25,9 @@
 <header class="site-header" id="header">
     <div class="container header-inner">
         <a class="brand" href="{{ $link('#home') }}" aria-label="{{ setting('site_name', 'CODIB') }}">
-            <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-                <path d="M26.5 8.7A13 13 0 1 0 26.5 31.3" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
-                <circle cx="26.5" cy="8.7" r="3" fill="var(--gold)"/>
-                <circle cx="26.5" cy="31.3" r="3" fill="var(--gold)"/>
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <path d="M23 7.5A11.5 11.5 0 1 0 23 24.5" stroke="currentColor" stroke-width="3.5" stroke-linecap="square"/>
+                <rect x="23" y="3" width="5" height="5" fill="var(--accent)"/>
             </svg>
             <span class="brand-word">{{ setting('site_name', 'CODIB') }}</span>
         </a>
@@ -98,5 +104,6 @@
         <a class="btn btn-gold btn-block" href="{{ route('start-project') }}">
             <span>{{ $startLabel }}</span>
         </a>
+        @include('partials.contact-line')
     </div>
 </div>

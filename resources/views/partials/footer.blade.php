@@ -13,19 +13,19 @@
         <div class="footer-grid">
             <div class="footer-brand">
                 <a class="brand" href="{{ $link('#home') }}" aria-label="{{ setting('site_name', 'CODIB') }}">
-                    <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-                        <path d="M26.5 8.7A13 13 0 1 0 26.5 31.3" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
-                        <circle cx="26.5" cy="8.7" r="3" fill="var(--gold)"/>
-                        <circle cx="26.5" cy="31.3" r="3" fill="var(--gold)"/>
+                    <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                        <path d="M23 7.5A11.5 11.5 0 1 0 23 24.5" stroke="currentColor" stroke-width="3.5" stroke-linecap="square"/>
+                        <rect x="23" y="3" width="5" height="5" fill="var(--accent)"/>
                     </svg>
                     <span class="brand-word">{{ setting('site_name', 'CODIB') }}</span>
                 </a>
                 <p>{{ setting('site_name', 'CODIB') }} — {{ setting('site_tagline', 'Digital Solutions for a Smarter Future') }}</p>
+                @include('partials.contact-line', ['dark' => true, 'class' => 'footer-contact'])
             </div>
 
             <div class="footer-col">
                 @if ($footerServices->isNotEmpty())
-                    <h4>{{ $footerServices->first()->tr('label') }}</h4>
+                    <h2 class="footer-heading">{{ $footerServices->first()->tr('label') }}</h2>
                     @foreach ($footerServices->slice(1) as $item)
                         <a href="{{ $link($item->url) }}">{{ $item->tr('label') }}</a>
                     @endforeach
@@ -34,7 +34,7 @@
 
             <div class="footer-col">
                 @if ($footerCompany->isNotEmpty())
-                    <h4>{{ $footerCompany->first()->tr('label') }}</h4>
+                    <h2 class="footer-heading">{{ $footerCompany->first()->tr('label') }}</h2>
                     @foreach ($footerCompany->slice(1) as $item)
                         <a href="{{ $link($item->url) }}">{{ $item->tr('label') }}</a>
                     @endforeach
@@ -43,7 +43,7 @@
 
             <div class="footer-col">
                 @if ($footerConnect->isNotEmpty())
-                    <h4>{{ $footerConnect->first()->tr('label') }}</h4>
+                    <h2 class="footer-heading">{{ $footerConnect->first()->tr('label') }}</h2>
                     @foreach ($footerConnect->slice(1) as $item)
                         <a href="{{ $link($item->url) }}">{{ $item->tr('label') }}</a>
                     @endforeach
@@ -54,9 +54,9 @@
         <div class="footer-bottom">
             <span>© {{ setting('site_name', 'CODIB') }}. {{ $locale === 'fa' ? 'تمامی حقوق محفوظ است.' : 'All Rights Reserved.' }}</span>
             <div class="footer-legal">
-                <a href="#">{{ setting('privacy_policy', 'Privacy Policy') }}</a>
-                <a href="#">{{ setting('terms_conditions', 'Terms & Conditions') }}</a>
-                <a href="#">{{ setting('cookie_policy', 'Cookie Policy') }}</a>
+                <span>{{ setting('privacy_policy', 'Privacy Policy') }}</span>
+                <span>{{ setting('terms_conditions', 'Terms & Conditions') }}</span>
+                <span>{{ setting('cookie_policy', 'Cookie Policy') }}</span>
             </div>
         </div>
     </div>

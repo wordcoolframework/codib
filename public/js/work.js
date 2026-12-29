@@ -73,7 +73,13 @@
     cards.forEach(function (card) {
       const match = (cat === 'all') || (card.dataset.category === cat);
       card.classList.toggle('hidden', !match);
-      if (match) shown++;
+      card.classList.remove('just-shown');
+      if (match) {
+        // Restart the entrance animation for cards that stay on screen.
+        void card.offsetWidth;
+        card.classList.add('just-shown');
+        shown++;
+      }
     });
     visibleCount.textContent = shown;
     emptyState.classList.toggle('hidden', shown > 0);

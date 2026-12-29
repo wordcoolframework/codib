@@ -192,6 +192,8 @@ class Seo
                 'creator' => ['@id' => url('/') . '/#organization'],
                 'publisher' => ['@id' => url('/') . '/#organization'],
                 'keywords' => implode(', ', $project->trList('tags')),
+                'image' => $seo['image'],
+                'datePublished' => optional($project->created_at)->toAtomString(),
                 'dateModified' => optional($project->updated_at)->toAtomString(),
             ];
 
@@ -203,7 +205,7 @@ class Seo
                     ['name' => text('nav.work'), 'url' => route('work')],
                     ['name' => $project->tr('title'), 'url' => route('case-study', $project->slug)],
                 ]),
-                $caseStudy,
+                array_filter($caseStudy, fn ($value) => $value !== null && $value !== ''),
             ]);
         }
 
@@ -237,6 +239,7 @@ class Seo
                 'image' => $seo['image'],
                 'author' => ['@id' => url('/') . '/#organization'],
                 'publisher' => ['@id' => url('/') . '/#organization'],
+                'datePublished' => optional($insight->created_at)->toAtomString(),
                 'dateModified' => optional($insight->updated_at)->toAtomString(),
             ]);
 
@@ -277,10 +280,13 @@ class Seo
     protected static function fallback(array $base, string $site, string $robots): array
     {
         return array_merge($base, [
-            'title' => $site,
-            'description' => (string) setting('site_tagline', 'Digital Solutions for a Smarter Future'),
+            'title' => (is_fa() ? 'صفحه پیدا نشد' : 'Page not found') . ' — ' . $site,
+            'description' => is_fa()
+                ? 'صفحه‌ای که دنبال آن بودید پیدا نشد. از صفحه اصلی یا فهرست خدمات ادامه دهید.'
+                : 'The page you are looking for was not found. Continue from the home page or the services page.',
             'robots' => $robots,
             'page_type' => 'WebPage',
+            'jsonld' => [],
         ]);
     }
 
@@ -310,6 +316,24 @@ class Seo
     {
         $org = config('seo.organization', []);
 
+        // Contact phones from settings, converted to international format.
+        $phones = function_exists('contact_phones') ? contact_phones() : [];
+        $points = [];
+        foreach ($phones as $phone) {
+            $tel = preg_replace('/[^0-9+]/', '', $phone['tel']);
+            if (str_starts_with($tel, '0')) {
+                $tel = '+98' . substr($tel, 1);
+            }
+            if ($tel !== '') {
+                $points[] = [
+                    '@type' => 'ContactPoint',
+                    'telephone' => $tel,
+                    'contactType' => 'sales',
+                    'availableLanguage' => ['English', 'Persian'],
+                ];
+            }
+        }
+
         return array_filter([
             '@type' => 'Organization',
             '@id' => url('/') . '/#organization',
@@ -325,6 +349,8 @@ class Seo
             'image' => $image,
             'description' => (string) text($org['description_key'] ?? 'brand.tagline'),
             'email' => $org['email'] ?? null,
+            'telephone' => $points[0]['telephone'] ?? null,
+            'contactPoint' => $points ?: null,
             'sameAs' => $org['same_as'] ?? null,
         ]);
     }
@@ -353,12 +379,12 @@ class Seo
             'isPartOf' => ['@id' => url('/') . '/#website'],
             'about' => ['@id' => url('/') . '/#organization'],
             'inLanguage' => $seo['html_locale'],
-            'primaryImageOfPage' => [
+            'primaryImageOfPage' => array_filter([
                 '@type' => 'ImageObject',
                 'url' => $seo['image'],
-                'width' => $seo['image_width'],
-                'height' => $seo['image_height'],
-            ],
+                'width' => $seo['image_width'] ?? null,
+                'height' => $seo['image_height'] ?? null,
+            ], fn ($value) => $value !== null && $value !== ''),
         ];
     }
 

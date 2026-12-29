@@ -53,3 +53,12 @@ desktop.ini
 .vscode/
 *.swp
 *~
+
+# Weglot translation sandbox
+.env.local
+public/translations/
+/resources/js/weglot/metadata-*
+/resources/js/weglot/*.log
+!/resources/js/weglot/cache/
+.weglot-sandbox/
+

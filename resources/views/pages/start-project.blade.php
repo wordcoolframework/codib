@@ -20,7 +20,22 @@
 </div>
 @endif
 
-<div class="start-wrap">
+<section class="mast mast--start">
+  <div class="container">
+    <div class="mast-top">
+      <p class="label">{{ text('start.hero.eyebrow') }}</p>
+      <span class="mast-code">codib.ir/start-project</span>
+    </div>
+    <h1 class="mast-title">
+      <span class="m-line"><span class="m-line-in">{{ text('start.hero.title1') }}</span></span>
+      <span class="m-line m-line-accent"><span class="m-line-in">{{ text('start.hero.title2') }}</span></span>
+    </h1>
+    <p class="mast-lead reveal" style="--d:.2s;margin-top:24px">{{ text('start.hero.lead') }}</p>
+    @include('partials.contact-line', ['class' => 'start-contact', 'lineLabel' => is_fa() ? 'ترجیح می‌دهید تلفنی صحبت کنیم؟' : 'Prefer to talk by phone?'])
+  </div>
+</section>
+
+<div class="start-wrap container">
 
   <!-- SIDEBAR -->
   <aside class="start-sidebar" aria-label="Progress">
@@ -434,7 +449,7 @@
                 data-fa="تأیید می‌کنم اطلاعات بالا دقیق است و با تماس CODIB درباره این درخواست موافقم. مشاهده ">
             I confirm the information above is accurate and consent to CODIB contacting me about this request. See our
           </span>
-          <a href="#" data-en="Privacy Policy" data-fa="حریم خصوصی">Privacy Policy</a>.
+          <span class="consent-link" data-en="Privacy Policy" data-fa="حریم خصوصی">Privacy Policy</span>.
         </span>
       </label>
       <p class="field-error" id="consentError" style="display:none" data-en="Please accept to continue." data-fa="لطفاً برای ادامه بپذیرید.">Please accept to continue.</p>
@@ -517,7 +532,7 @@
         <a class="btn btn-dark" href="{{ route('home') }}">
           <span data-en="Back to Home" data-fa="بازگشت به خانه">Back to Home</span>
         </a>
-        <a class="btn btn-outline" href="work.html">
+        <a class="btn btn-outline" href="{{ route('work') }}">
           <span data-en="View Our Work" data-fa="مشاهده نمونه‌کارها">View Our Work</span>
         </a>
       </div>

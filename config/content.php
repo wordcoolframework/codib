@@ -166,4 +166,16 @@ return [
     'start.hero.lead' => ['en' => 'A few clear questions. No obligation. We\'ll review your request and get back to you with a practical next step.', 'fa' => 'چند پرسش روشن. بدون تعهد. درخواست شما را بررسی می‌کنیم و با یک گام بعدی کاربردی پاسخ می‌دهیم.'],
     'start.success.title' => ['en' => 'Request received.', 'fa' => 'درخواست دریافت شد.'],
     'start.success.text' => ['en' => 'Thank you. Our team will review your request and contact you shortly.', 'fa' => 'سپاسگزاریم. تیم ما درخواست شما را بررسی می‌کند و به‌زودی با شما تماس می‌گیرد.'],
+
+    // ---------- Contact section ----------
+    'contact.eyebrow' => ['en' => 'Direct Line', 'fa' => 'تماس مستقیم'],
+    'contact.title1' => ['en' => 'Prefer to talk?', 'fa' => 'ترجیح می‌دهید حرف بزنیم؟'],
+    'contact.title2' => ['en' => 'Call us directly.', 'fa' => 'مستقیم زنگ بزنید.'],
+    'contact.lead' => ['en' => 'Skip the form. Call us and tell us what you are building — we will listen and suggest the next step.', 'fa' => 'فرم را کنار بگذارید. زنگ بزنید و بگویید چه می‌سازید — گوش می‌دهیم و گام بعدی را پیشنهاد می‌دهیم.'],
+    'contact.cta_or' => ['en' => 'Prefer writing?', 'fa' => 'ترجیح می‌دهید بنویسید؟'],
+    'contact.cta_link' => ['en' => 'Send a project brief', 'fa' => 'ارسال خلاصه پروژه'],
+    'contact.points_label' => ['en' => 'Useful to have ready', 'fa' => 'چیزهایی که بهتر است بگویید'],
+    'contact.point1' => ['en' => 'The problem you want solved', 'fa' => 'مسئله‌ای که می‌خواهید حل شود'],
+    'contact.point2' => ['en' => 'Your rough timeline', 'fa' => 'زمان تقریبی مورد نظر'],
+    'contact.point3' => ['en' => 'Any budget range in mind', 'fa' => 'بازه بودجه‌ای که در ذهن دارید'],
 ];

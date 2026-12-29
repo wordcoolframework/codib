@@ -22,24 +22,27 @@
     ];
 @endphp
 
-<!-- HERO -->
-<section class="work-hero">
-    <div class="container work-hero-inner">
-        <p class="eyebrow reveal">
-            <span class="eyebrow-num">05</span>
-            <span class="eyebrow-line"></span>
-            <span>{{ text('work.hero.eyebrow') }}</span>
-        </p>
-        <h1 class="display reveal" style="--d:.08s">
-            <span>{{ text('work.hero.title1') }}</span><br />
-            <span class="gold">{{ text('work.hero.title2') }}</span>
+{{-- ================= MASTHEAD ================= --}}
+<section class="mast">
+    <div class="container">
+        <div class="mast-top">
+            <p class="label">{{ text('work.hero.eyebrow') }}</p>
+            <span class="mast-code">codib.ir/work</span>
+        </div>
+
+        <h1 class="mast-title">
+            <span class="m-line"><span class="m-line-in">{{ text('work.hero.title1') }}</span></span>
+            <span class="m-line m-line-accent"><span class="m-line-in">{{ text('work.hero.title2') }}</span></span>
         </h1>
-        <p class="work-hero-lead reveal" style="--d:.16s">{{ text('work.hero.lead') }}</p>
+
+        <div class="mast-foot mast-foot--solo">
+            <p class="mast-lead reveal" style="--d:.2s">{{ text('work.hero.lead') }}</p>
+        </div>
     </div>
 </section>
 
-<!-- FILTER BAR -->
-<div class="work-filter-bar">
+{{-- ================= FILTER BAR ================= --}}
+<div class="work-filter">
     <div class="container work-filter-inner">
         <div class="work-filter-tabs" role="tablist" aria-label="Filter projects by category">
             <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">
@@ -61,73 +64,77 @@
     </div>
 </div>
 
-<!-- FEATURED PROJECT -->
+{{-- ================= FEATURED PROJECT ================= --}}
 @if ($featured)
-<section class="work-featured section-light">
+<section class="work-featured">
     <div class="container">
         <div class="work-featured-head reveal">
-            <span class="work-featured-label">{{ text('work.featured.label') }}</span>
-            <span class="work-featured-line"></span>
+            <span class="label">{{ text('work.featured.label') }}</span>
         </div>
 
-        <article class="featured-card reveal">
-            <a class="featured-cover" href="{{ route('case-study', $featured->slug) }}" aria-label="{{ $featured->tr('title') }}">
+        <article class="w-lead reveal" style="--d:.06s">
+            <a class="w-lead-cover" href="{{ route('case-study', $featured->slug) }}" tabindex="-1" aria-hidden="true">
                 {!! $featured->coverMarkup() !!}
             </a>
-            <div class="featured-body">
-                @if ($featured->is_concept)
-                    <span class="badge-concept">{{ text('common.concept') }}</span>
-                @endif
-                <span class="featured-category">{{ $catLabels[$featured->category] ?? $featured->tr('meta') }}</span>
-                <h2 class="featured-title">{{ $featured->tr('title') }}</h2>
-                <p class="featured-desc">{{ $featured->tr('summary') }}</p>
-                <div class="featured-services">
+            <div class="w-lead-body">
+                <div class="w-meta-row">
+                    <span class="label">{{ $catLabels[$featured->category] ?? $featured->tr('meta') }}</span>
+                    @if ($featured->is_concept)
+                        <span class="tag">{{ text('common.concept') }}</span>
+                    @endif
+                </div>
+                <h2 class="w-lead-title">
+                    <a href="{{ route('case-study', $featured->slug) }}">{{ $featured->tr('title') }}</a>
+                </h2>
+                <p class="w-lead-summary">{{ $featured->tr('summary') }}</p>
+                <div class="w-tags">
                     @foreach ($featured->trList('tags') as $tag)
-                        <span class="service-tag">{{ $tag }}</span>
+                        <span>{{ $tag }}</span>
                     @endforeach
                 </div>
-                <div class="featured-cta">
-                    <a class="btn btn-dark" href="{{ route('case-study', $featured->slug) }}">
-                        <span>{{ is_fa() ? 'مطالعه موردی' : 'Read Case Study' }}</span>
-                        <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    </a>
-                </div>
+                <a class="btn btn-line" href="{{ route('case-study', $featured->slug) }}">
+                    <span>{{ is_fa() ? 'مطالعه موردی' : 'Read Case Study' }}</span>
+                    <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
             </div>
         </article>
     </div>
 </section>
 @endif
 
-<!-- PROJECTS GRID -->
-<section class="work-grid-section section-gray">
+{{-- ================= CONTACT ================= --}}
+@include('partials.contact-band')
+
+{{-- ================= PROJECTS GRID ================= --}}
+<section class="work-list">
     <div class="container">
-        <div class="work-grid" id="projectGrid">
+        <div class="w-grid" id="projectGrid">
             @foreach ($grid as $project)
-                <article class="project-card" data-category="{{ $project->category }}">
-                    <a class="project-cover" href="{{ route('case-study', $project->slug) }}" aria-label="{{ $project->tr('title') }}">
+                <article class="project-card reveal" data-category="{{ $project->category }}" style="--d:{{ number_format(($loop->index % 2) * 0.06, 2) }}s">
+                    <a class="w-card-cover" href="{{ route('case-study', $project->slug) }}" tabindex="-1" aria-hidden="true">
                         @if ($project->is_concept)
-                            <span class="project-badge">{{ text('common.concept') }}</span>
+                            <span class="w-card-badge">{{ text('common.concept') }}</span>
                         @endif
                         {!! $project->coverMarkup() !!}
                     </a>
-                    <div class="project-body">
-                        <div class="project-meta">
-                            <span class="project-meta-cat">{{ $catLabels[$project->category] ?? $project->tr('meta') }}</span>
-                            <span class="project-meta-dot"></span>
-                            <span>2026</span>
-                        </div>
-                        <h3 class="project-title">{{ $project->tr('title') }}</h3>
-                        <p class="project-desc">{{ $project->tr('summary') }}</p>
-                        <div class="project-services">
-                            @foreach ($project->trList('tags') as $tag)
-                                <span class="project-service-tag">{{ $tag }}</span>
-                            @endforeach
-                        </div>
-                        <a class="project-link" href="{{ route('case-study', $project->slug) }}">
-                            <span>{{ text('common.view_case') }}</span>
-                            <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        </a>
+                    <div class="w-card-meta">
+                        <span>{{ $catLabels[$project->category] ?? $project->tr('meta') }}</span>
+                        <span class="w-card-sep">·</span>
+                        <span>2026</span>
                     </div>
+                    <h3 class="w-card-title">
+                        <a href="{{ route('case-study', $project->slug) }}">{{ $project->tr('title') }}</a>
+                    </h3>
+                    <p class="w-card-desc">{{ $project->tr('summary') }}</p>
+                    <div class="w-card-tags">
+                        @foreach ($project->trList('tags') as $tag)
+                            <span>{{ $tag }}</span>
+                        @endforeach
+                    </div>
+                    <a class="link-arrow" href="{{ route('case-study', $project->slug) }}">
+                        <span>{{ text('common.view_case') }}</span>
+                        <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
                 </article>
             @endforeach
 
@@ -138,22 +145,22 @@
     </div>
 </section>
 
-<!-- CTA -->
-<section class="section section-dark cta">
-    <div class="cta-glow" aria-hidden="true"></div>
+{{-- ================= CTA ================= --}}
+<section class="cta">
     <div class="container">
-        <div class="cta-inner reveal">
-            <p class="eyebrow">
-                <span class="eyebrow-num">06</span>
-                <span class="eyebrow-line"></span>
-                <span>{{ is_fa() ? 'پروژه شما' : 'Your Project' }}</span>
-            </p>
-            <h2 class="h2">{{ text('work.cta.title') }}</h2>
-            <p class="lead">{{ text('work.cta.lead') }}</p>
-            <a class="btn btn-gold" href="{{ route('start-project') }}">
-                <span>{{ text('work.cta.button') }}</span>
-                <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
+        <div class="cta-inner">
+            <div class="cta-copy reveal">
+                <p class="label">{{ is_fa() ? 'پروژه شما' : 'Your Project' }}</p>
+                <h2 class="cta-title">{{ text('work.cta.title') }}</h2>
+            </div>
+            <div class="cta-side reveal" style="--d:.08s">
+                <p>{{ text('work.cta.lead') }}</p>
+                <a class="btn btn-accent" href="{{ route('start-project') }}">
+                    <span>{{ text('work.cta.button') }}</span>
+                    <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+                @include('partials.contact-line', ['dark' => true])
+            </div>
         </div>
     </div>
 </section>

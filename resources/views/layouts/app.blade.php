@@ -2,22 +2,32 @@
     $seo = \App\Support\Seo::forCurrentRoute();
     $seoDescription = \Illuminate\Support\Str::limit(preg_replace('/\s+/', ' ', trim((string) $seo['description'])), 160, '…');
     $seoTitle = $seo['title'];
+    $noindex = str_contains((string) $seo['robots'], 'noindex');
+    // Cache-busting version for local CSS/JS files (production-safe).
+    $v = function (string $path) {
+        $file = public_path($path);
+        return asset($path) . (is_file($file) ? '?v=' . filemtime($file) : '');
+    };
 @endphp
 <!DOCTYPE html>
 <html lang="{{ $seo['html_locale'] }}" dir="{{ text_dir() }}">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>document.documentElement.classList.add('js');</script>
 
     <title>{{ $seoTitle }}</title>
     <meta name="description" content="{{ $seoDescription }}" />
     <meta name="robots" content="{{ $seo['robots'] }}" />
-    <meta name="theme-color" content="#0F1E38" />
-    <link rel="canonical" href="{{ $seo['canonical'] }}" />
+    <meta name="theme-color" content="#F3EFE6" />
 
-    <link rel="alternate" hreflang="en" href="{{ $seo['alternates']['en'] }}" />
-    <link rel="alternate" hreflang="fa" href="{{ $seo['alternates']['fa'] }}" />
-    <link rel="alternate" hreflang="x-default" href="{{ $seo['alternates']['x-default'] }}" />
+    @unless ($noindex)
+        <link rel="canonical" href="{{ $seo['canonical'] }}" />
+
+        <link rel="alternate" hreflang="en" href="{{ $seo['alternates']['en'] }}" />
+        <link rel="alternate" hreflang="fa" href="{{ $seo['alternates']['fa'] }}" />
+        <link rel="alternate" hreflang="x-default" href="{{ $seo['alternates']['x-default'] }}" />
+    @endunless
 
     {{-- Open Graph --}}
     <meta property="og:type" content="{{ $seo['type'] }}" />
@@ -46,6 +56,7 @@
 
     {{-- Icons --}}
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}" />
     <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}" />
 
     {{-- Fonts --}}
@@ -54,19 +65,24 @@
     <link rel="preload" as="font" type="font/woff2" href="{{ asset('fonts/vazirmatn/Vazirmatn-Regular.woff2') }}" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-    <link rel="stylesheet" href="{{ asset('css/fonts.css') }}" />
-    <link rel="stylesheet" href="{{ asset('css/' . trim($__env->yieldContent('css', 'index')) . '.css') }}" />
-    <link rel="stylesheet" href="{{ asset('css/site.css') }}" />
+    <link rel="stylesheet" href="{{ $v('css/fonts.css') }}" />
+    <link rel="stylesheet" href="{{ $v('css/' . trim($__env->yieldContent('css', 'index')) . '.css') }}" />
+    <link rel="stylesheet" href="{{ $v('css/site.css') }}" />
+    <link rel="stylesheet" href="{{ $v('css/ui.css') }}" />
+    <link rel="stylesheet" href="{{ $v('css/pages.css') }}" />
     @stack('styles')
 
     {{-- Structured data (JSON-LD) --}}
-    <script type="application/ld+json">{!! json_encode($seo['jsonld'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
+    @if (! empty($seo['jsonld']))
+        <script type="application/ld+json">{!! json_encode($seo['jsonld'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
+    @endif
 </head>
 <body class="{{ is_fa() ? 'lang-fa' : '' }}">
-<div class="grain" aria-hidden="true"></div>
 <a class="skip" href="#main">{{ is_fa() ? 'رفتن به محتوا' : 'Skip to content' }}</a>
 
 @include('partials.header')
+
+<div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
 
 <main id="main">
     @yield('content')
@@ -75,7 +91,8 @@
 @include('partials.footer')
 
 <script>window.CODIB_LOCALE = '{{ app()->getLocale() }}';</script>
-<script src="{{ asset('js/' . trim($__env->yieldContent('js', 'index')) . '.js') }}"></script>
+<script src="{{ $v('js/ui.js') }}"></script>
+<script src="{{ $v('js/' . trim($__env->yieldContent('js', 'index')) . '.js') }}"></script>
 @stack('scripts')
 </body>
 </html>

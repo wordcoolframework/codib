@@ -47,56 +47,59 @@
     $linkFor = function ($href) {
         if (str_starts_with($href, 'services.html')) { return route('services') . '#' . explode('#', $href)[1]; }
         if (str_starts_with($href, 'solutions.html')) { return route('solutions') . '#' . explode('#', $href)[1]; }
-        if (str_starts_with($href, 'case-study.html')) { return route('case-study', $href); }
+        if (str_starts_with($href, 'case-study')) { return route('case-study', $href); }
         return route('work');
     };
 @endphp
 
-<!-- HERO -->
+{{-- ================= HERO ================= --}}
 <section class="cs-hero">
     <div class="container">
-        <a class="cs-back" href="{{ route('work') }}">
-            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 4 6 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>{{ is_fa() ? 'بازگشت به نمونه‌کارها' : 'Back to Our Work' }}</span>
-        </a>
-
-        <div class="cs-hero-cover reveal">
-            {!! $project->coverMarkup() !!}
+        <div class="cs-hero-top">
+            <a class="cs-back" href="{{ route('work') }}">
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 4 6 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>{{ is_fa() ? 'بازگشت به نمونه‌کارها' : 'Back to Our Work' }}</span>
+            </a>
+            <span class="mast-code">codib.ir/work/{{ $project->slug }}</span>
         </div>
 
-        <div class="cs-hero-body reveal" style="--d:.08s">
-            <div class="cs-hero-meta">
-                @if ($project->is_concept)
-                    <span class="cs-badge-concept">{{ text('common.concept') }}</span>
-                @endif
-                <span class="cs-meta-tag">{{ $catLabels[$project->category] ?? '' }}</span>
+        <div class="cs-hero-meta reveal">
+            @if ($project->is_concept)
+                <span class="tag">{{ text('common.concept') }}</span>
+            @endif
+            <p class="label">{{ $catLabels[$project->category] ?? '' }}</p>
+        </div>
+
+        <h1 class="cs-hero-title reveal" style="--d:.06s">{{ $project->tr('title') }}</h1>
+
+        <p class="cs-hero-desc reveal" style="--d:.12s">{{ $project->tr('summary') }}</p>
+
+        <div class="cs-facts reveal" style="--d:.16s">
+            <div class="cs-fact">
+                <span class="cs-fact-k">{{ is_fa() ? 'بخش' : 'Sector' }}</span>
+                <span class="cs-fact-v">{{ $project->tr('meta') }}</span>
             </div>
-
-            <h1 class="cs-hero-title">{{ $project->tr('title') }}</h1>
-
-            <p class="cs-hero-desc">{{ $project->tr('summary') }}</p>
-
-            <div class="cs-hero-facts">
-                <div class="cs-fact">
-                    <span class="cs-fact-k">{{ is_fa() ? 'بخش' : 'Sector' }}</span>
-                    <span class="cs-fact-v">{{ $project->tr('meta') }}</span>
-                </div>
-                <div class="cs-fact">
-                    <span class="cs-fact-k">{{ is_fa() ? 'نوع' : 'Type' }}</span>
-                    <span class="cs-fact-v">{{ $project->is_concept ? text('common.concept') : (is_fa() ? 'پروژه مشتری' : 'Client Project') }}</span>
-                </div>
-                <div class="cs-fact">
-                    <span class="cs-fact-k">{{ is_fa() ? 'خدمات' : 'Services' }}</span>
-                    <span class="cs-fact-v">{{ implode(', ', $project->trList('tags')) }}</span>
-                </div>
-                <div class="cs-fact">
-                    <span class="cs-fact-k">{{ is_fa() ? 'سال' : 'Year' }}</span>
-                    <span class="cs-fact-v">2026</span>
-                </div>
+            <div class="cs-fact">
+                <span class="cs-fact-k">{{ is_fa() ? 'نوع' : 'Type' }}</span>
+                <span class="cs-fact-v">{{ $project->is_concept ? text('common.concept') : (is_fa() ? 'پروژه مشتری' : 'Client Project') }}</span>
+            </div>
+            <div class="cs-fact">
+                <span class="cs-fact-k">{{ is_fa() ? 'خدمات' : 'Services' }}</span>
+                <span class="cs-fact-v">{{ implode(', ', $project->trList('tags')) }}</span>
+            </div>
+            <div class="cs-fact">
+                <span class="cs-fact-k">{{ is_fa() ? 'سال' : 'Year' }}</span>
+                <span class="cs-fact-v">2026</span>
             </div>
         </div>
     </div>
 </section>
+
+<div class="cs-cover container reveal">
+    <div class="cs-hero-cover">
+        {!! $project->coverMarkup() !!}
+    </div>
+</div>
 
 <!-- LAYOUT: TOC + CONTENT -->
 <div class="container">
@@ -265,7 +268,7 @@
                 </div>
                 <div class="cs-section-body">
                     @if ($loc($rn ?? ''))
-                        <div class="cs-results-note">
+                        <div class="note cs-results-note">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1"/></svg>
                             <span>{{ $loc($rn) }}</span>
                         </div>
@@ -311,16 +314,14 @@
                     <span class="cs-section-num">10</span>
                     <h2 class="cs-section-title">{{ text('case.cta.eyebrow') }}</h2>
                 </div>
-                <div class="cs-cta section-dark">
-                    <div class="cs-cta-glow" aria-hidden="true"></div>
-                    <div class="cs-cta-inner">
-                        <h2 class="h2">{{ text('case.cta.title') }}</h2>
-                        <p class="lead">{{ text('case.cta.lead') }}</p>
-                        <a class="btn btn-gold" href="{{ route('start-project') }}">
-                            <span>{{ text('case.cta.button') }}</span>
-                            <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        </a>
-                    </div>
+                <div class="cs-cta">
+                    <h2 class="cs-cta-title">{{ text('case.cta.title') }}</h2>
+                    <p class="cs-cta-lead">{{ text('case.cta.lead') }}</p>
+                    <a class="btn btn-accent" href="{{ route('start-project') }}">
+                        <span>{{ text('case.cta.button') }}</span>
+                        <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                    @include('partials.contact-line', ['dark' => true])
                 </div>
             </section>
 
@@ -332,7 +333,7 @@
     <div class="cs-next">
         <div class="cs-next-head">
             <span class="cs-next-label">{{ is_fa() ? 'پروژه بعدی' : 'Next Project' }}</span>
-            <a class="cs-next-arrow" href="{{ route('work') }}">
+            <a class="link-arrow" href="{{ route('work') }}">
                 <span>{{ is_fa() ? 'مشاهده همه' : 'View All' }}</span>
                 <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -342,7 +343,7 @@
                 {!! $next->coverMarkup() !!}
             </div>
             <div class="cs-next-body">
-                <span class="cs-meta-tag" style="color:var(--gold-700)">{{ $catLabels[$next->category] ?? '' }} · {{ $next->is_concept ? (is_fa() ? 'مفهومی' : 'Concept') : (is_fa() ? 'مشتری' : 'Client') }}</span>
+                <span class="cs-next-meta">{{ $catLabels[$next->category] ?? '' }} · {{ $next->is_concept ? (is_fa() ? 'مفهومی' : 'Concept') : (is_fa() ? 'مشتری' : 'Client') }}</span>
                 <h3 class="cs-next-title">{{ $next->tr('title') }}</h3>
                 <p class="cs-next-desc">{{ $next->tr('summary') }}</p>
                 <span class="cs-next-link">

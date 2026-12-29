@@ -5,9 +5,10 @@
 - فایل `.env.production.example` را به `.env` کپی کنید و مقادیر آن را تنظیم کنید:
   - `APP_URL` را به دامنه واقعی (مثلاً `https://codib.ir`) تغییر دهید.
   - `APP_ENV=production` و `APP_DEBUG=false` باشد.
-  - اگر از MySQL استفاده می‌کنید، خطوط `DB_*` را از حالت کامنت خارج کنید.
+  - اطلاعات دیتابیس MySQL (`DB_DATABASE`، `DB_USERNAME`، `DB_PASSWORD`، `DB_HOST`) را وارد کنید. دیتابیس را با `utf8mb4_unicode_ci` بسازید.
 
 ## ۲. دستورات روی سرور
+پیش‌نیاز: اکستنشن `pdo_mysql` در PHP فعال باشد.
 ```bash
 php artisan key:generate --force
 php artisan migrate --force
@@ -18,7 +19,8 @@ php artisan optimize               # کش کردن config، route و view
 
 ## ۳. دسترسی‌ها
 - پوشه‌های `storage` و `bootstrap/cache` باید قابل نوشتن باشند.
-- اگر از SQLite استفاده می‌کنید، فایل `database/database.sqlite` و پوشه `database` باید قابل نوشتن باشند.
+- کاربر MySQL باید دسترسی کامل به دیتابیس `codib` داشته باشد.
+- در صورت انتقال داده‌های قبلی از SQLite، فایل `database/database.sqlite` را روی سرور کپی کنید و داده‌ها را به MySQL منتقل کنید.
 
 ## ۴. وب‌سرور
 - ریشه سایت (Document Root) باید پوشه `public` باشد.

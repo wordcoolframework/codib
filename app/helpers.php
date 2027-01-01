@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Setting;
+use App\Models\ThemeSetting;
 
 if (! function_exists('setting')) {
     function setting(string $key, ?string $default = null): ?string
@@ -9,11 +10,23 @@ if (! function_exists('setting')) {
     }
 }
 
+if (! function_exists('theme_setting')) {
+    function theme_setting(string $key, ?string $default = null): ?string
+    {
+        $value = ThemeSetting::where('key', $key)->first();
+
+        if ($value) {
+            $locale = app()->getLocale();
+            $result = $value->{'value_' . $locale} ?? $value->value_en;
+
+            return $result;
+        }
+
+        return $default;
+    }
+}
+
 if (! function_exists('text')) {
-    /**
-     * Get a bilingual page text. Checks the settings table first, then
-     * falls back to config/content.php defaults.
-     */
     function text(string $key, ?string $default = null): ?string
     {
         $locale = app()->getLocale();
@@ -26,9 +39,13 @@ if (! function_exists('text')) {
             }
         }
 
-        $content = config('content.' . $key);
-        if (is_array($content)) {
-            return $content[$locale] ?? $content['en'] ?? $default;
+        $content = config('content', []);
+        $entry = is_array($content) ? ($content[$key] ?? null) : null;
+        if (! is_array($entry)) {
+            $entry = config('content.' . $key);
+        }
+        if (is_array($entry)) {
+            return $entry[$locale] ?? $entry['en'] ?? $default;
         }
 
         return $default;
@@ -36,12 +53,6 @@ if (! function_exists('text')) {
 }
 
 if (! function_exists('contact_phones')) {
-    /**
-     * Phone numbers from settings (site_phone_1 / site_phone_2).
-     * Empty or invalid numbers are skipped.
-     *
-     * @return array<int, array{label:string, display:string, tel:string}>
-     */
     function contact_phones(): array
     {
         $digits = [

@@ -20,4 +20,12 @@
     window.addEventListener('resize', update);
     update();
   }
+
+  /* ---------- Page transitions: quiet abort on slow loads or hidden tabs ---------- */
+  window.addEventListener('pageswap', function (event) {
+    var transition = event.viewTransition;
+    if (transition && transition.ready && typeof transition.ready.catch === 'function') {
+      transition.ready.catch(function () {});
+    }
+  });
 })();

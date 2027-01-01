@@ -104,6 +104,6 @@
         <a class="btn btn-gold btn-block" href="{{ route('start-project') }}">
             <span>{{ $startLabel }}</span>
         </a>
-        @include('partials.contact-line')
+        @include('partials.contact-line', ['dark' => true])
     </div>
 </div>

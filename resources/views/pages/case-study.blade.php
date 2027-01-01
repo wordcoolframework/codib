@@ -54,6 +54,7 @@
 
 {{-- ================= HERO ================= --}}
 <section class="cs-hero">
+    @include('partials.vanta-stage', ['vanta' => ['opacity' => '.5', 'opacityMobile' => '.3', 'quantity' => 2, 'wingSpan' => 24, 'speed' => 2]])
     <div class="container">
         <div class="cs-hero-top">
             <a class="cs-back" href="{{ route('work') }}">

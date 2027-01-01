@@ -16,10 +16,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script>document.documentElement.classList.add('js');</script>
 
+    {{-- Cross-document page transitions opt-in. Inline so Chrome sees it before <body> starts. --}}
+    {{-- Theme colors as CSS variables for performance --}}
+    <style>
+        @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto};}
+        :root {
+            --color-primary: <?= setting('primary_color', '#C5A059') ?>;
+            --color-bg: <?= setting('bg_color', '#F3F5F8') ?>;
+            --color-text: <?= setting('text_color', '#101827') ?>;
+            --color-gold: <?= setting('gold_color', '#C5A059') ?>;
+        }
+    </style>
+
     <title>{{ $seoTitle }}</title>
     <meta name="description" content="{{ $seoDescription }}" />
     <meta name="robots" content="{{ $seo['robots'] }}" />
-    <meta name="theme-color" content="#F3EFE6" />
+    <meta name="theme-color" content="#0F1E38" />
 
     @unless ($noindex)
         <link rel="canonical" href="{{ $seo['canonical'] }}" />
@@ -59,11 +71,9 @@
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}" />
     <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}" />
 
-    {{-- Fonts --}}
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    {{-- Fonts (all self-hosted, no external requests) --}}
     <link rel="preload" as="font" type="font/woff2" href="{{ asset('fonts/vazirmatn/Vazirmatn-Regular.woff2') }}" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="preload" as="font" type="font/woff2" href="{{ asset('fonts/inter/Inter-latin.woff2') }}" crossorigin />
 
     <link rel="stylesheet" href="{{ $v('css/fonts.css') }}" />
     <link rel="stylesheet" href="{{ $v('css/' . trim($__env->yieldContent('css', 'index')) . '.css') }}" />
@@ -92,6 +102,7 @@
 
 <script>window.CODIB_LOCALE = '{{ app()->getLocale() }}';</script>
 <script src="{{ $v('js/ui.js') }}"></script>
+<script src="{{ $v('js/vanta-birds.js') }}"></script>
 <script src="{{ $v('js/' . trim($__env->yieldContent('js', 'index')) . '.js') }}"></script>
 @stack('scripts')
 </body>

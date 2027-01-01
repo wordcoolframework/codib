@@ -52,6 +52,26 @@
     });
   }
 
+  /* ---------- 3b. Hero visual parallax (subtle, pointer only) ---------- */
+  const heroVisual = document.querySelector('.hero-visual');
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (heroVisual && !reduceMotion && window.matchMedia('(pointer: fine)').matches) {
+    const hero = heroVisual.closest('.hero');
+    if (hero) {
+      hero.addEventListener('pointermove', function (e) {
+        const r = hero.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        heroVisual.style.setProperty('--px', x.toFixed(3));
+        heroVisual.style.setProperty('--py', y.toFixed(3));
+      });
+      hero.addEventListener('pointerleave', function () {
+        heroVisual.style.setProperty('--px', '0');
+        heroVisual.style.setProperty('--py', '0');
+      });
+    }
+  }
+
   /* ---------- 4. Reveal on scroll ---------- */
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(function (entries) {

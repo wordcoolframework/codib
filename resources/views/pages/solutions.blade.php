@@ -9,6 +9,7 @@
 
 {{-- ================= MASTHEAD ================= --}}
 <section class="mast">
+    @include('partials.vanta-stage', ['vanta' => ['opacity' => '.5', 'opacityMobile' => '.3', 'quantity' => 2, 'wingSpan' => 24, 'speed' => 2]])
     <div class="container">
         <div class="mast-top">
             <p class="label">{{ text('solutions.hero.eyebrow') }}</p>
@@ -38,6 +39,9 @@
         </div>
     </div>
 </section>
+
+{{-- ================= SOLUTION FINDER ================= --}}
+@include('partials.solution-finder', ['solutions' => $solutions])
 
 {{-- ================= SOLUTIONS BODY ================= --}}
 <section class="band band-surface sol-body">

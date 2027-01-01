@@ -3,14 +3,25 @@
    Shared editorial components live in ui.css + pages.css.
    ============================================================ */
 
-/* Hero */
-.cs-hero{padding-top:calc(var(--header-h) + clamp(32px,5vw,64px))}
+/* Hero (dark navy) */
+.cs-hero{
+  position:relative;overflow:hidden;isolation:isolate;
+  background:var(--navy);color:#fff;
+  padding-top:calc(var(--header-h) + clamp(32px,5vw,64px));
+  padding-bottom:clamp(64px,8vw,100px);
+}
+.cs-hero::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(760px 420px at 86% 0%, rgba(197,160,89,.16), transparent 62%),
+    radial-gradient(640px 380px at 4% 110%, rgba(38,66,118,.45), transparent 60%);
+}
 .cs-hero-top{
   position:relative;display:flex;justify-content:space-between;align-items:baseline;
   gap:16px;padding-top:14px;min-height:32px;
 }
 .cs-hero-top::before{
-  content:"";position:absolute;top:0;inset-inline:0;height:1px;background:var(--ink);
+  content:"";position:absolute;top:0;inset-inline:0;height:1px;background:rgba(255,255,255,.24);
   transform-origin:left;
 }
 [dir="rtl"] .cs-hero-top::before{transform-origin:right}
@@ -21,9 +32,14 @@ html.js .cs-hero-top .cs-back,html.js .cs-hero-top .mast-code{animation:fadeIn .
   margin-top:clamp(24px,3.4vw,40px);
 }
 .cs-hero-meta .label::before{display:none}
+.cs-hero .label{color:var(--gold)}
+.cs-hero .cs-back{color:#fff;border-bottom-color:rgba(255,255,255,.55)}
+.cs-hero .cs-back:hover{color:var(--gold);border-color:var(--gold)}
+.cs-hero .mast-code{color:rgba(255,255,255,.5)}
+.cs-hero .tag{color:var(--gold);border-color:var(--gold)}
 .cs-hero-title{
-  margin:16px 0 0;font-size:clamp(2.4rem,6vw,5rem);font-weight:600;
-  letter-spacing:-.05em;line-height:1;color:var(--ink);max-width:22ch;
+  margin:16px 0 0;font-size:clamp(2.4rem,6vw,5rem);font-weight:700;
+  letter-spacing:-.05em;line-height:1;color:#fff;max-width:22ch;
   overflow-wrap:anywhere;
 }
 body.lang-fa .cs-hero-title{
@@ -31,24 +47,25 @@ body.lang-fa .cs-hero-title{
   letter-spacing:-.02em;line-height:1.35;
 }
 .cs-hero-desc{
-  margin:clamp(18px,2.4vw,24px) 0 0;color:var(--ink-2);
+  margin:clamp(18px,2.4vw,24px) 0 0;color:rgba(255,255,255,.76);
   font-size:clamp(1.02rem,1.3vw,1.18rem);line-height:1.8;max-width:62ch;
 }
 body.lang-fa .cs-hero-desc{line-height:2.1}
 .cs-facts{
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  border-top:1px solid var(--ink);margin-top:clamp(28px,4vw,44px);
+  border-top:1px solid rgba(255,255,255,.22);margin-top:clamp(28px,4vw,44px);
 }
-.cs-fact{padding:16px 16px 0 0;border-inline-end:1px solid var(--rule);min-width:0}
+.cs-fact{padding:16px 16px 0 0;border-inline-end:1px solid rgba(255,255,255,.12);min-width:0}
 .cs-fact:last-child{border-inline-end:0}
 .cs-fact-k{
   display:block;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.07em;
-  text-transform:uppercase;color:var(--muted);
+  text-transform:uppercase;color:rgba(255,255,255,.55);
 }
 body.lang-fa .cs-fact-k{font-family:var(--font-fa);letter-spacing:0;text-transform:none;font-size:.76rem}
-.cs-fact-v{display:block;margin-top:6px;font-size:.94rem;line-height:1.6;color:var(--ink)}
+.cs-fact-v{display:block;margin-top:6px;font-size:.94rem;line-height:1.6;color:#fff}
 
-.cs-cover{margin-top:clamp(28px,4vw,48px)}
+.cs-cover{position:relative;z-index:2;margin-top:clamp(-48px,-4vw,-20px)}
+.cs-hero-cover{border-color:rgba(255,255,255,.14)}
 .cs-hero-cover{
   aspect-ratio:16/8;overflow:hidden;background:var(--ink);border:1px solid var(--rule);
 }
@@ -211,7 +228,7 @@ body.lang-fa .cs-related-card-label{font-family:var(--font-fa);letter-spacing:0;
   letter-spacing:-.03em;line-height:1.1;color:var(--paper);max-width:18ch;
 }
 body.lang-fa .cs-cta-title{font-weight:700;letter-spacing:-.01em;line-height:1.4}
-.cs-cta-lead{margin:14px 0 22px;color:rgba(243,239,230,.72);font-size:.98rem;line-height:1.9;max-width:48ch}
+.cs-cta-lead{margin:14px 0 22px;color:rgba(255,255,255,.72);font-size:.98rem;line-height:1.9;max-width:48ch}
 
 /* Next project */
 .cs-next{

@@ -9,6 +9,7 @@
 
 <!-- ================= FOOTER ================= -->
 <footer class="site-footer">
+    @include('partials.vanta-stage', ['vanta' => ['bg' => '#101827', 'opacity' => '.7', 'opacityMobile' => '.4', 'quantity' => 2, 'wingSpan' => 28, 'speed' => 2.2]])
     <div class="container">
         <div class="footer-grid">
             <div class="footer-brand">
@@ -50,6 +51,8 @@
                 @endif
             </div>
         </div>
+
+        <div class="footer-wordmark" aria-hidden="true">{{ setting('site_name', 'CODIB') }}</div>
 
         <div class="footer-bottom">
             <span>© {{ setting('site_name', 'CODIB') }}. {{ $locale === 'fa' ? 'تمامی حقوق محفوظ است.' : 'All Rights Reserved.' }}</span>

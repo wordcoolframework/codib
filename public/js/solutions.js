@@ -80,4 +80,54 @@
       scrollToId(href.slice(1));
     });
   });
+
+  /* ---------- 6. Solution finder (three-question quiz) ---------- */
+  const finder = document.querySelector('[data-finder]');
+  if (finder) {
+    const finderForm = finder.querySelector('[data-finder-form]');
+    const finderStatus = finder.querySelector('[data-finder-status]');
+    const finderCount = finder.querySelector('[data-finder-count]');
+    const finderResult = finder.querySelector('[data-finder-result]');
+    const finderPanels = finder.querySelectorAll('[data-finder-panel]');
+    const finderReset = finder.querySelector('[data-finder-reset]');
+    const finderTotal = 3;
+
+    const updateFinder = function () {
+      const picked = finderForm.querySelectorAll('input[type="radio"]:checked');
+      const scores = {};
+      picked.forEach(function (input) {
+        scores[input.value] = (scores[input.value] || 0) + (parseInt(input.dataset.weight, 10) || 1);
+      });
+
+      if (finderCount) finderCount.textContent = picked.length + ' / ' + finderTotal;
+      if (picked.length < finderTotal) {
+        finderResult.hidden = true;
+        finderStatus.hidden = false;
+        return;
+      }
+
+      let winner = null;
+      let best = -1;
+      finderPanels.forEach(function (panel) {
+        const score = scores[panel.dataset.finderPanel] || 0;
+        if (score > best) { best = score; winner = panel.dataset.finderPanel; }
+      });
+      if (!winner) return;
+
+      finderPanels.forEach(function (panel) {
+        panel.hidden = panel.dataset.finderPanel !== winner;
+      });
+      finderStatus.hidden = true;
+      finderResult.hidden = false;
+    };
+
+    finderForm.addEventListener('change', updateFinder);
+    finderReset.addEventListener('click', function () {
+      finderForm.reset();
+      updateFinder();
+      const first = finderForm.querySelector('input[type="radio"]');
+      if (first) first.focus();
+    });
+    updateFinder();
+  }
 })();

@@ -101,7 +101,7 @@ body.lang-fa .step-head h2{font-weight:700;letter-spacing:-.01em;line-height:1.4
 .field-input::placeholder,.field-textarea::placeholder{color:var(--muted);opacity:.75}
 .field-input:focus,.field-select:focus,.field-textarea:focus{
   outline:none;border-color:var(--ink);background:var(--surface);
-  box-shadow:0 0 0 3px rgba(226,74,37,.16);
+  box-shadow:0 0 0 3px rgba(197,160,89,.32);
 }
 .field-textarea{min-height:140px;resize:vertical;line-height:1.8}
 .field.has-error .field-input,.field.has-error .field-select,.field.has-error .field-textarea{border-color:var(--accent-strong)}

@@ -178,4 +178,17 @@ return [
     'contact.point1' => ['en' => 'The problem you want solved', 'fa' => 'مسئله‌ای که می‌خواهید حل شود'],
     'contact.point2' => ['en' => 'Your rough timeline', 'fa' => 'زمان تقریبی مورد نظر'],
     'contact.point3' => ['en' => 'Any budget range in mind', 'fa' => 'بازه بودجه‌ای که در ذهن دارید'],
+
+    // ---------- Home v3 (premium redesign) ----------
+    'home.hero.line1' => ['en' => 'Engineering The', 'fa' => 'آینده دیجیتال را'],
+    'home.hero.line2' => ['en' => 'Digital Future.', 'fa' => 'مهندسی می‌کنیم.'],
+    'home.hero.lead2' => ['en' => 'We design and engineer intelligent digital solutions that help businesses evolve, scale, and compete in a connected world.', 'fa' => 'ما راهکارهای دیجیتال هوشمند را طراحی و مهندسی می‌کنیم تا کسب‌وکارها در جهان متصل رشد کنند، مقیاس بگیرند و رقابت کنند.'],
+    'home.hero.cta_primary' => ['en' => 'Explore Our Capabilities', 'fa' => 'مشاهده توانمندی‌ها'],
+    'home.hero.cta_secondary' => ['en' => 'Start a Project', 'fa' => 'ثبت درخواست پروژه'],
+    'home.hero.scroll' => ['en' => 'Scroll to explore', 'fa' => 'برای دیدن ادامه اسکرول کنید'],
+    'home.tech.eyebrow' => ['en' => 'Technology & Innovation', 'fa' => 'فناوری و نوآوری'],
+    'home.tech.title' => ['en' => 'Engineered for Intelligence.', 'fa' => 'مهندسی‌شده برای هوشمندی.'],
+    'home.tech.lead' => ['en' => 'From artificial intelligence to system integration, our disciplines work together as one connected engineering practice.', 'fa' => 'از هوش مصنوعی تا یکپارچه‌سازی سامانه‌ها، تخصص‌های ما در یک رویه مهندسی پیوسته کنار هم کار می‌کنند.'],
+    'home.cta2.title1' => ['en' => 'Have an Ambitious Idea?', 'fa' => 'ایده‌ای بلندپروازانه دارید؟'],
+    'home.cta2.title2' => ['en' => "Let's Engineer It Together.", 'fa' => 'بیایید با هم مهندسی‌اش کنیم.'],
 ];

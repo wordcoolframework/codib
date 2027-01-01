@@ -21,6 +21,7 @@
 @endif
 
 <section class="mast mast--start">
+  @include('partials.vanta-stage', ['vanta' => ['opacity' => '.5', 'opacityMobile' => '.3', 'quantity' => 2, 'wingSpan' => 24, 'speed' => 2]])
   <div class="container">
     <div class="mast-top">
       <p class="label">{{ text('start.hero.eyebrow') }}</p>
@@ -31,7 +32,7 @@
       <span class="m-line m-line-accent"><span class="m-line-in">{{ text('start.hero.title2') }}</span></span>
     </h1>
     <p class="mast-lead reveal" style="--d:.2s;margin-top:24px">{{ text('start.hero.lead') }}</p>
-    @include('partials.contact-line', ['class' => 'start-contact', 'lineLabel' => is_fa() ? 'ترجیح می‌دهید تلفنی صحبت کنیم؟' : 'Prefer to talk by phone?'])
+    @include('partials.contact-line', ['dark' => true, 'class' => 'start-contact', 'lineLabel' => is_fa() ? 'ترجیح می‌دهید تلفنی صحبت کنیم؟' : 'Prefer to talk by phone?'])
   </div>
 </section>
 
